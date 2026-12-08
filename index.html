@@ -27,6 +27,9 @@
     <section id="menu" class="overlay" data-show="menu" hidden>
       <p class="hello">오늘은 뭐 하고 놀까?</p>
       <div class="cards">
+        <button class="card c5" data-go="cat"><b>송송이 키우기</b><span>밥 주고 목욕시키고 같이 놀아요</span></button>
+        <button class="card c6" data-go="sky"><b>유니콘 하늘 여행</b><span>무지개 고리를 지나 별을 모아요</span></button>
+        <button class="card c7" data-go="memory"><b>반짝 짝맞추기</b><span>같은 그림 카드 두 장 찾기</span></button>
         <button class="card c1" data-go="snake"><b>유니콘 꼬리잡기</b><span>별을 먹고 무지개 꼬리를 길게 길게!</span></button>
         <button class="card c2" data-go="eat"><b>냠냠 디저트 파티</b><span>떨어지는 케이크를 토끼가 냠냠</span></button>
         <button class="card c3" data-go="dress"><b>공주님 옷입히기</b><span>드레스, 왕관, 요술봉 골라 입히기</span></button>
@@ -34,7 +37,8 @@
       </div>
     </section>
 
-    <div id="hearts" data-show="eat" hidden></div>
+    <div id="hearts" data-show="eat sky" hidden></div>
+    <div id="catSay" class="say" data-show="cat" hidden></div>
     <div id="pad" data-show="snake" hidden>
       <button data-d="up" aria-label="위로">▲</button>
       <button data-d="left" aria-label="왼쪽으로">◀</button>
@@ -57,7 +61,22 @@
     </section>
   </div>
 
-  <aside id="panel" data-show="dress color" hidden>
+  <aside id="panel" data-show="dress color cat" hidden>
+    <div data-show="cat" class="pbox" hidden>
+      <div class="catHead"><b>송송이</b><span id="catLv">친해진 정도 Lv.1</span></div>
+      <div class="lovebar" aria-hidden="true"><i id="catLove"></i></div>
+      <div id="catStats" class="stats"></div>
+      <div class="acts" id="catActs">
+        <button class="act" data-a="food">밥 주기</button>
+        <button class="act" data-a="play">놀아주기</button>
+        <button class="act" data-a="bath">목욕하기</button>
+        <button class="act" data-a="med">약 주기</button>
+        <button class="act" data-a="sleep">재우기</button>
+        <button class="act" data-a="decor">꾸미기</button>
+      </div>
+      <div id="catSub" class="pbox"></div>
+    </div>
+
     <div data-show="dress" class="pbox" hidden>
       <div class="tabs" id="dTabs"></div>
       <div id="dOpts"></div>
@@ -113,6 +132,9 @@
 <script src="js/eat.js"></script>
 <script src="js/dress.js"></script>
 <script src="js/color.js"></script>
+<script src="js/cat.js"></script>
+<script src="js/sky.js"></script>
+<script src="js/memory.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

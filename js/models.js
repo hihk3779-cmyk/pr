@@ -313,6 +313,32 @@ App.makeChili = () => {
   return g;
 };
 
+App.makeCrown = () => {
+  const g = new T.Group(), gold = 0xffd23f;
+  g.add(M(C(0.42, 0.38, 0.32, 24, true), gold, { side: T.DoubleSide }));
+  for (let i = 0; i < 5; i++) {
+    const a = i / 5 * PI * 2;
+    g.add(at(M(K(0.1, 0.28, 8), gold), Math.sin(a) * 0.4, 0.28, Math.cos(a) * 0.4));
+    g.add(at(M(S(0.06, 8, 6), App.RAINBOW[i]), Math.sin(a) * 0.4, 0.44, Math.cos(a) * 0.4));
+  }
+  g.add(at(M(S(0.09, 10, 8), 0xff5fa0), 0, 0, 0.42));
+  return g;
+};
+App.makeFlower = () => {
+  const g = new T.Group();
+  for (let i = 0; i < 6; i++) {
+    const a = i / 6 * PI * 2, p = M(S(0.17, 12, 10), 0xff8cc6);
+    p.position.set(Math.cos(a) * 0.26, Math.sin(a) * 0.26, 0); p.scale.set(1, 1, 0.5); g.add(p);
+  }
+  g.add(at(M(S(0.15, 12, 10), 0xffd23f), 0, 0, 0.06));
+  return g;
+};
+App.makeGem = () => {
+  const m = M(new T.OctahedronGeometry(0.45, 0), 0x9b7bff, { emissive: new T.Color(0x2e1f70) });
+  m.scale.set(1, 1.3, 1);
+  return m;
+};
+
 /* ---------- 배경 소품 ---------- */
 App.makeCloud = () => {
   const g = new T.Group();

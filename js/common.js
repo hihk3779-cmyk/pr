@@ -145,6 +145,18 @@ App.tone = (f, d = 0.12, type = 'sine', when = 0, vol = 0.14) => {
   o.connect(g); g.connect(a.destination);
   o.start(t0); o.stop(t0 + d + 0.03);
 };
+App.glide = (f1, f2, d = 0.3, type = 'triangle', vol = 0.12, when = 0) => {
+  if (App.muted) return;
+  const a = actx(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain(), t0 = a.currentTime + when;
+  o.type = type;
+  o.frequency.setValueAtTime(f1, t0); o.frequency.exponentialRampToValueAtTime(f2, t0 + d);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(vol, t0 + 0.03);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+  o.connect(g); g.connect(a.destination);
+  o.start(t0); o.stop(t0 + d + 0.03);
+};
 const SFX = {
   click: () => App.tone(880, 0.06, 'sine', 0, 0.08),
   pop: () => { App.tone(620, 0.08, 'triangle'); App.tone(930, 0.1, 'triangle', 0.05); },

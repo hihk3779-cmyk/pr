@@ -102,3 +102,32 @@ button:focus-visible{outline:3px solid var(--lav);outline-offset:3px}
 .modal .row input{flex:1;height:48px;border-radius:14px;border:3px solid var(--pink2);padding:0 14px;font:inherit;font-size:20px;letter-spacing:2px;text-transform:uppercase;color:var(--ink);background:#fff;min-width:0}
 .modal .row input:focus{outline:none;border-color:var(--lav)}
 @media(max-width:520px){#saveBtn{padding:0 12px}#saveBtn .sdot{margin-right:6px}}
+
+/* 새 게임 카드 */
+.c5{--c:#f5973a;--d:#c86f1a}.c6{--c:#3d9fe8;--d:#2a78b8}.c7{--c:#d957ae;--d:#a83a85}
+.cards .card{min-height:104px}
+@media(max-width:820px){.cards .card{min-height:72px}.cards .card span{display:none}.cards{gap:8px}.hello{font-size:24px;margin-bottom:8px}}
+
+/* 송송이 */
+.say{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:calc(100% - 32px);background:#fff;color:var(--ink);padding:10px 20px;border-radius:22px;font-size:20px;box-shadow:0 5px 0 #f3c2dc;text-align:center}
+.say::after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-10px;border:10px solid transparent;border-bottom:0;border-top-color:#fff}
+.catHead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.catHead b{font-weight:400;font-size:30px;color:#c86f1a;line-height:1.05}
+.catHead span{font-size:16px;color:var(--pinkd)}
+.lovebar{height:10px;border-radius:999px;background:var(--pink2);overflow:hidden;margin-top:-6px}
+.lovebar i{display:block;height:100%;width:0;background:var(--pink);border-radius:999px;transition:width .4s}
+.stats{display:flex;flex-direction:column;gap:8px}
+.stat{display:grid;grid-template-columns:4.2em minmax(0,1fr) 2.2em;align-items:center;gap:8px;font-size:16px}
+.stat .bar{height:16px;border-radius:999px;background:#f3ecf3;overflow:hidden}
+.stat .bar i{display:block;height:100%;border-radius:999px;transition:width .4s}
+.stat b{font-weight:400;text-align:right;font-variant-numeric:tabular-nums}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.act{height:52px;border-radius:16px;background:#fff4e6;border:3px solid #ffd9b0;font-size:17px}
+.act:active{transform:translateY(2px)}
+.act.dim{opacity:.45}
+.act.alert{border-color:#ff4f6a;background:#ffe6ea;animation:blink 1s infinite}
+@keyframes blink{50%{background:#ffc2cc}}
+.sublbl{margin:0;font-size:16px;color:var(--pinkd)}
+.opt.locked{color:#a99aa9;background:#f6f1f6;font-size:15px}
+@media(prefers-reduced-motion:reduce){.act.alert{animation:none}}
+@media(max-width:760px){.say{font-size:17px;padding:8px 14px}.acts{grid-template-columns:repeat(3,minmax(0,1fr))}}
