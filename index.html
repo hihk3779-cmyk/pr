@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>반짝반짝 공주 놀이터</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="top">
+  <button id="homeBtn" class="pill" hidden>← 처음으로</button>
+  <h1 id="gameTitle">반짝반짝 공주 놀이터</h1>
+  <div id="hudRight">
+    <span id="score" hidden></span>
+    <button id="muteBtn" class="pill round" aria-label="소리 끄기">♪</button>
+  </div>
+</header>
+
+<main id="main">
+  <div id="stage">
+    <div id="loading" class="overlay center"><div class="box"><h2>준비 중이에요…</h2><p>반짝이 가루를 뿌리는 중!</p></div></div>
+
+    <section id="menu" class="overlay" data-show="menu" hidden>
+      <p class="hello">오늘은 뭐 하고 놀까?</p>
+      <div class="cards">
+        <button class="card c1" data-go="snake"><b>유니콘 꼬리잡기</b><span>별을 먹고 무지개 꼬리를 길게 길게!</span></button>
+        <button class="card c2" data-go="eat"><b>냠냠 디저트 파티</b><span>떨어지는 케이크를 토끼가 냠냠</span></button>
+        <button class="card c3" data-go="dress"><b>공주님 옷입히기</b><span>드레스, 왕관, 요술봉 골라 입히기</span></button>
+        <button class="card c4" data-go="color"><b>유니콘 색칠하기</b><span>유니콘과 공주 성을 내 맘대로 칠하기</span></button>
+      </div>
+    </section>
+
+    <div id="hearts" data-show="eat" hidden></div>
+    <div id="pad" data-show="snake" hidden>
+      <button data-d="up" aria-label="위로">▲</button>
+      <button data-d="left" aria-label="왼쪽으로">◀</button>
+      <button data-d="down" aria-label="아래로">▼</button>
+      <button data-d="right" aria-label="오른쪽으로">▶</button>
+    </div>
+    <div id="tip" hidden></div>
+    <div id="toast" role="status"></div>
+    <div id="flash"></div>
+
+    <section id="ov" class="overlay center" hidden>
+      <div class="box">
+        <h2 id="ovTitle"></h2>
+        <p id="ovText"></p>
+        <button id="ovBtn" class="big">시작!</button>
+      </div>
+    </section>
+  </div>
+
+  <aside id="panel" data-show="dress color" hidden>
+    <div data-show="dress" class="pbox" hidden>
+      <div class="tabs" id="dTabs"></div>
+      <div id="dOpts"></div>
+      <p class="hint">무대 위 공주님을 옆으로 쓱 밀면 빙글 돌아요.</p>
+      <div class="row">
+        <button id="dRandom" class="big alt">랜덤 코디</button>
+        <button id="dPhoto" class="big">짠! 사진</button>
+      </div>
+    </div>
+
+    <div data-show="color" class="pbox" hidden>
+      <div class="tabs" id="cModels">
+        <button data-m="uni" class="on">유니콘</button>
+        <button data-m="castle">공주 성</button>
+      </div>
+      <p class="hint" id="cHint">색을 고르고, 칠하고 싶은 곳을 콕 눌러요!</p>
+      <div class="sw" id="cPal"></div>
+      <button id="cGlitter" class="toggle" aria-pressed="false">✦ 반짝이 물감 <span id="cGlitterState">꺼짐</span></button>
+      <div class="row">
+        <button id="cUndo" class="small">되돌리기</button>
+        <button id="cReset" class="small">처음부터</button>
+        <button id="cDone" class="big">완성!</button>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/models.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/snake.js"></script>
+<script src="js/eat.js"></script>
+<script src="js/dress.js"></script>
+<script src="js/color.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
