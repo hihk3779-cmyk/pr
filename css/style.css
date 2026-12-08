@@ -131,3 +131,29 @@ button:focus-visible{outline:3px solid var(--lav);outline-offset:3px}
 .opt.locked{color:#a99aa9;background:#f6f1f6;font-size:15px}
 @media(prefers-reduced-motion:reduce){.act.alert{animation:none}}
 @media(max-width:760px){.say{font-size:17px;padding:8px 14px}.acts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* 칭찬스티커 */
+.c8{--c:#e0a514;--d:#b07e00}
+.stk{color:#b07e00!important}
+#stCount{font-size:26px;color:var(--ink)}
+.lovebar.gold{height:14px}.lovebar.gold i{background:linear-gradient(90deg,#ffc93c,#ff8cc6)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:40px;padding:0 14px;border-radius:999px;background:#fff;border:3px solid var(--pink2);font-size:15px}
+.chip.on{border-color:var(--pink);background:#fff0f7;color:var(--pinkd)}
+.note{height:48px;border-radius:14px;border:3px solid var(--pink2);padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:#fff}
+.note:focus{outline:none;border-color:var(--lav)}
+#stRemove:disabled{opacity:.4}
+.hist{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.hist li{display:flex;gap:10px;padding:6px 10px;background:#fff8ec;border-radius:10px}
+.hist b{font-weight:400;color:#b07e00;flex:none}
+.pinbox{width:min(330px,100%)!important;align-items:center!important}
+.pindots{display:flex;gap:16px;justify-content:center;margin:4px 0 8px}
+.pindots i{width:20px;height:20px;border-radius:50%;border:3px solid var(--pink);display:block}
+.pindots i.on{background:var(--pink)}
+.pinpad{display:grid;grid-template-columns:repeat(3,72px);gap:10px;justify-content:center}
+.pinpad button{height:64px;border-radius:18px;background:var(--pink2);font-size:28px;box-shadow:0 4px 0 #f0b6d3}
+.pinpad button:active{transform:translateY(3px);box-shadow:0 1px 0 #f0b6d3}
+.pinpad .fn{font-size:18px;background:#f4efff;box-shadow:0 4px 0 #d9cdf5}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}}
