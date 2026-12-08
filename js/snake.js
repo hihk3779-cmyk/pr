@@ -40,19 +40,19 @@ const seg = i => {
 const FOODS = [() => App.makeStar(), () => App.makeHeart(), App.makeStrawberry, App.makeCandy, App.makeCupcake, App.makeDonut];
 const wx = c => c - H;
 
-let snake, from, dir, queue, acc, step, score, running, dead, food, heading, eatPulse, deadT;
+let snake, from, dir, queue, acc, step, score, running, dead, food, heading, eatPulse, deadT, active = false;
 
-const placeFood = () => {
+const placeFood = spec => {
   if (food && food.mesh) sc.remove(food.mesh);
   const free = [];
   for (let x = 0; x < N; x++) for (let z = 0; z < N; z++) if (!snake.some(p => p.x === x && p.z === z)) free.push({ x, z });
-  const f = free[Math.floor(Math.random() * free.length)];
-  const k = Math.floor(Math.random() * FOODS.length);
+  const f = spec || free[Math.floor(Math.random() * free.length)];
+  const k = spec ? spec.k : Math.floor(Math.random() * FOODS.length);
   const mesh = FOODS[k]();
   mesh.scale.setScalar(k < 2 ? 0.55 : 0.95);
   mesh.position.set(wx(f.x), 0.5, wx(f.z));
   sc.add(mesh);
-  food = { x: f.x, z: f.z, mesh };
+  food = { x: f.x, z: f.z, k, mesh };
 };
 
 const reset = () => {
@@ -74,8 +74,9 @@ const turn = (dx, dz) => {
 };
 
 const die = () => {
-  running = false; dead = true; deadT = 0; acc = step;
+  running = false; dead = true; deadT = 0; acc = step; active = false;
   App.sfx('bad');
+  App.save.set('snakeRun', null);
   const best = App.best('snake', score);
   setTimeout(() => {
     if (App.curName !== 'snake' || !dead) return;
@@ -103,10 +104,39 @@ const tick = () => {
     step = Math.max(0.13, 0.32 - score * 0.008);
     App.setScore(`별 ${score}개`);
     placeFood();
+    saveRun();
   } else snake.pop();
 };
 
-const start = () => { reset(); running = true; App.hideOverlay(); };
+const start = () => { reset(); running = true; active = true; App.hideOverlay(); App.save.set('snakeRun', null); };
+
+/* 저장과 이어하기 */
+const saveRun = () => {
+  if (!active) return;
+  App.save.set('snakeRun', { snake: snake.map(p => [p.x, p.z]), dir: [dir.x, dir.z], score, food: [food.x, food.z, food.k] });
+};
+const okCell = v => Array.isArray(v) && Number.isInteger(v[0]) && Number.isInteger(v[1]) && v[0] >= 0 && v[0] < N && v[1] >= 0 && v[1] < N;
+const validRun = r => !!r && Array.isArray(r.snake) && r.snake.length >= 2 && r.snake.length < N * N && r.snake.every(okCell)
+  && Array.isArray(r.dir) && Math.abs(r.dir[0]) + Math.abs(r.dir[1]) === 1 && okCell(r.food)
+  && Number.isInteger(r.food[2]) && r.food[2] >= 0 && r.food[2] < FOODS.length
+  && Number.isInteger(r.score) && r.score >= 0;
+const loadRun = r => {
+  reset();
+  snake = r.snake.map(([x, z]) => ({ x, z }));
+  from = snake.map(p => ({ ...p }));
+  dir = { x: r.dir[0], z: r.dir[1] }; heading = Math.atan2(dir.x, dir.z); uni.rotation.y = heading;
+  score = r.score; step = Math.max(0.13, 0.32 - score * 0.008);
+  placeFood({ x: r.food[0], z: r.food[1], k: r.food[2] });
+  App.setScore(`별 ${score}개`);
+  active = true;
+};
+const resume = () => { running = true; acc = 0; queue = []; App.hideOverlay(); };
+const pause = () => {
+  if (!running) return;
+  running = false; saveRun();
+  App.overlay('잠깐 쉬는 중', `별 ${score}개까지 먹었어요. 준비되면 계속해요!`, '계속하기', resume);
+};
+G.onHide = pause;
 
 const draw = (k, t, dt) => {
   const e = k * k * (3 - 2 * k);
@@ -174,10 +204,17 @@ G.enter = () => {
   App.canvas.addEventListener('pointerdown', pd);
   App.canvas.addEventListener('pointerup', pu);
   App.tip('방향키, 화살표 버튼, 또는 화면을 쓱 밀어서 움직여요');
-  App.overlay('유니콘 꼬리잡기', '별, 하트, 딸기를 먹으면 무지개 꼬리가 길어져요. 울타리를 지나가면 반대편으로 나와요. 내 꼬리에 부딪히지 않게 조심!', '시작!', start);
+  const r = App.save.get('snakeRun');
+  if (validRun(r)) {
+    loadRun(r);
+    App.overlay('이어서 할까요?', `지난번에 별 ${score}개까지 먹었어요. 꼬리도 그대로 있어요!`, '이어하기', resume, '새로 시작', start);
+  } else {
+    App.overlay('유니콘 꼬리잡기', '별, 하트, 딸기를 먹으면 무지개 꼬리가 길어져요. 울타리를 지나가면 반대편으로 나와요. 내 꼬리에 부딪히지 않게 조심!', '시작!', start);
+  }
 };
 G.exit = () => {
-  running = false; dead = false;
+  saveRun();
+  running = false; dead = false; active = false;
   App.canvas.removeEventListener('pointerdown', pd);
   App.canvas.removeEventListener('pointerup', pu);
 };

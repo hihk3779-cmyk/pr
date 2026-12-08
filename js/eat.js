@@ -69,7 +69,7 @@ const reset = () => {
   bunny.position.set(0, 0, 0); bunny.scale.setScalar(1); catchIt.lvl = 0;
   App.setScore('0점'); hearts();
 };
-const start = () => { reset(); running = true; };
+const start = () => { reset(); running = true; active = true; App.save.set('eatRun', null); };
 
 const spawn = () => {
   const k = pickKind(), mesh = k.make();
@@ -80,8 +80,27 @@ const spawn = () => {
   items.push({ mesh, k, spin: (Math.random() * 2 - 1) * 2.5 });
 };
 
+/* 저장과 이어하기 */
+let active = false;
+const saveRun = () => { if (active) App.save.set('eatRun', { score, lives, lvl: catchIt.lvl || 0 }); };
+const isInt = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
+const validRun = r => !!r && isInt(r.score, 0, 1e6) && isInt(r.lives, 1, 5) && isInt(r.lvl, 0, 1e5);
+const loadRun = r => {
+  reset();
+  score = r.score; lives = r.lives; catchIt.lvl = r.lvl; active = true;
+  App.setScore(`${score}점`); hearts();
+};
+const resume = () => { running = true; spawnT = 0.8; };
+const pause = () => {
+  if (!running) return;
+  running = false; clear(); saveRun();
+  App.overlay('잠깐 쉬는 중', `지금 ${score}점이에요. 준비되면 계속해요!`, '계속하기', resume);
+};
+G.onHide = pause;
+
 const gameOver = () => {
-  running = false;
+  running = false; active = false;
+  App.save.set('eatRun', null);
   const best = App.best('eat', score);
   App.sfx('bad');
   setTimeout(() => {
@@ -95,7 +114,7 @@ const catchIt = it => {
   if (it.k.bad) {
     lives--; hurtT = 1; hearts();
     App.sfx('bad'); App.floatText(sc, p, '앗 매워!', '#e8312f');
-    if (lives <= 0) gameOver();
+    if (lives <= 0) gameOver(); else saveRun();
     return;
   }
   score += it.k.pts; chompT = 0.22;
@@ -105,6 +124,7 @@ const catchIt = it => {
   const lvl = Math.floor(score / 25);
   if (lvl > (catchIt.lvl || 0) && lives < 5) { lives++; hearts(); App.toast('하트 보너스! ♥'); }
   catchIt.lvl = lvl;
+  saveRun();
 };
 
 G.update = (dt, t) => {
@@ -172,10 +192,17 @@ G.enter = () => {
   App.canvas.addEventListener('pointerdown', pm);
   App.setScore('0점');
   App.tip('마우스나 손가락으로 토끼를 왼쪽, 오른쪽으로 움직여요');
-  App.overlay('냠냠 디저트 파티', '하늘에서 떨어지는 컵케이크, 도넛, 사탕을 토끼가 냠냠! 반짝 별은 5점이에요. 빨간 고추는 매우니까 피해요.', '시작!', start);
+  const r = App.save.get('eatRun');
+  if (validRun(r)) {
+    loadRun(r);
+    App.overlay('이어서 할까요?', `지난번에 ${score}점까지 먹었어요. 하트도 ${lives}개 그대로예요!`, '이어하기', resume, '새로 시작', start);
+  } else {
+    App.overlay('냠냠 디저트 파티', '하늘에서 떨어지는 컵케이크, 도넛, 사탕을 토끼가 냠냠! 반짝 별은 5점이에요. 빨간 고추는 매우니까 피해요.', '시작!', start);
+  }
 };
 G.exit = () => {
-  running = false; clear();
+  saveRun();
+  running = false; active = false; clear();
   App.canvas.removeEventListener('pointermove', hover);
   App.canvas.removeEventListener('pointerdown', pm);
 };

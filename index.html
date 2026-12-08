@@ -15,13 +15,14 @@
   <h1 id="gameTitle">반짝반짝 담희 공주 놀이터</h1>
   <div id="hudRight">
     <span id="score" hidden></span>
+    <button id="saveBtn" class="pill"><span id="saveDot" class="sdot"></span>저장</button>
     <button id="muteBtn" class="pill round" aria-label="소리 끄기">♪</button>
   </div>
 </header>
 
 <main id="main">
   <div id="stage">
-    <div id="loading" class="overlay center"><div class="box"><h2>준비 중이에요…</h2><p>반짝이 가루를 뿌리는 중!</p></div></div>
+    <div id="loading" class="overlay center"><div class="box"><h2>준비 중이에요…</h2><p>저장된 기록을 찾는 중!</p></div></div>
 
     <section id="menu" class="overlay" data-show="menu" hidden>
       <p class="hello">오늘은 뭐 하고 놀까?</p>
@@ -48,7 +49,10 @@
       <div class="box">
         <h2 id="ovTitle"></h2>
         <p id="ovText"></p>
-        <button id="ovBtn" class="big">시작!</button>
+        <div class="row center-row">
+          <button id="ovBtn" class="big">시작!</button>
+          <button id="ovBtn2" class="big alt" hidden></button>
+        </div>
       </div>
     </section>
   </div>
@@ -81,8 +85,28 @@
   </aside>
 </main>
 
+<section id="saveDlg" class="modal" role="dialog" aria-modal="true" aria-labelledby="saveTitle" hidden>
+  <div class="box">
+    <h2 id="saveTitle">저장 코드</h2>
+    <p>게임은 자동으로 저장돼요. 다른 기기에서 이 코드를 넣으면 이어서 할 수 있어요.</p>
+    <div id="myCode" class="code"></div>
+    <p id="syncState" class="sync"></p>
+    <button id="copyCode" class="small">코드 복사</button>
+    <div class="sep"></div>
+    <label for="codeIn" class="lbl">다른 기기의 코드로 불러오기</label>
+    <div class="row">
+      <input id="codeIn" maxlength="9" placeholder="ABCD-1234" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <button id="loadCode" class="small">불러오기</button>
+    </div>
+    <p class="sync">불러오면 이 기기의 기록이 그 코드의 기록으로 바뀌어요.</p>
+    <p id="loadMsg" class="sync" role="status"></p>
+    <button id="closeSave" class="big">닫기</button>
+  </div>
+</section>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="js/common.js"></script>
+<script src="js/save.js"></script>
 <script src="js/models.js"></script>
 <script src="js/menu.js"></script>
 <script src="js/snake.js"></script>

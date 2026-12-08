@@ -55,6 +55,22 @@ const setMat = (m, hex, gl) => {
   m.userData.gl = gl;
   if (!gl) m.material.emissive.setRGB(0, 0, 0);
 };
+/* 저장: 모형마다 칠한 색 목록 [색, 반짝이] */
+const HEX = /^#[0-9a-f]{6}$/i;
+const store = () => {
+  const out = {};
+  Object.keys(lists).forEach(k => { out[k] = lists[k].map(o => ["#" + o.material.color.getHexString(), o.userData.gl ? 1 : 0]); });
+  App.save.set("color", out);
+};
+G.restore = () => {
+  const d = App.save.get("color");
+  if (!d || typeof d !== "object") return;
+  Object.keys(lists).forEach(k => {
+    const a = d[k];
+    if (!Array.isArray(a) || a.length !== lists[k].length) return;
+    a.forEach((v, i) => { if (Array.isArray(v) && HEX.test(v[0])) setMat(lists[k][i], v[0], !!v[1]); });
+  });
+};
 const paint = (mesh, point) => {
   const part = mesh.userData.part;
   const group = lists[cur].filter(o => o.userData.part === part);
@@ -67,6 +83,7 @@ const paint = (mesh, point) => {
   group.forEach(o => { o.userData.pop = 1; });
   App.sfx(glitter ? 'star' : 'pop');
   App.confetti(sc, point, 12, 0.5);
+  store();
   $('cHint').textContent = `${eul(part)} ${glitter ? '반짝반짝 ' : ''}${ro(nameOf(color))} 칠했어요!`;
 };
 const onTap = e => {
@@ -90,11 +107,13 @@ $('cUndo').addEventListener('click', () => {
   const last = undo.pop();
   if (!last) { App.toast('더 되돌릴 게 없어요'); return; }
   last.forEach(r => { setMat(r.o, r.c, r.gl); r.o.userData.pop = 1; });
+  store();
   App.sfx('click');
 });
 $('cReset').addEventListener('click', () => {
   undo.push(lists[cur].map(o => ({ o, c: '#' + o.material.color.getHexString(), gl: !!o.userData.gl })));
   lists[cur].forEach(o => setMat(o, '#ffffff', false));
+  store();
   App.sfx('click'); App.toast('새 도화지 준비 완료!');
 });
 $('cDone').addEventListener('click', () => {

@@ -48,15 +48,22 @@ const CATS = [
   { k: 'skin', name: '피부색', colors: SKIN }
 ];
 const st = { dress: 'ball', dressColor: '#ff8cc6', deco: 'stars', hair: 'long', hairColor: '#8a5a3c', crown: 'tiara', item: 'wand', shoes: 'glass', skin: '#ffe0cc' };
-try { Object.assign(st, JSON.parse(localStorage.getItem('pp-dress') || '{}')); } catch (e) {}
+let legacy = null; // 예전 버전이 이 기기에만 저장한 옷
+try { legacy = JSON.parse(localStorage.getItem('pp-dress') || 'null'); } catch (e) {}
 
 let pr = null, pop = 0, spin = 0, tab = 0;
-const rebuild = () => {
+const rebuild = (store = true) => {
   const ry = holder.rotation.y;
   if (pr) holder.remove(pr);
   pr = App.makePrincess(st);
   holder.add(pr); holder.rotation.y = ry; pop = 1;
-  try { localStorage.setItem('pp-dress', JSON.stringify(st)); } catch (e) {}
+  if (store) App.save.set('dress', Object.assign({}, st));
+};
+/* 저장된 옷: 목록에 있는 값만 받아요 */
+G.restore = () => {
+  const d = App.save.get('dress') || legacy;
+  if (!d || typeof d !== 'object') return;
+  CATS.forEach(c => { if ((c.colors || c.opts).some(o => o[0] === d[c.k])) st[c.k] = d[c.k]; });
 };
 
 const renderTabs = () => {
@@ -110,7 +117,7 @@ G.onResize = asp => {
   cam.position.set(0, 2.9, d);
   cam.lookAt(0, 2.1, 0);
 };
-G.enter = () => { if (!pr) rebuild(); renderTabs(); renderOpts(); orbit.on(); };
+G.enter = () => { if (!pr) rebuild(false); renderTabs(); renderOpts(); orbit.on(); };
 G.exit = () => { orbit.off(); };
 App.games.dress = G;
 }

@@ -92,28 +92,28 @@ App.orbit = (obj, onTap) => {
 };
 
 /* 최고 점수 저장 (안 되면 이번 방문 동안만) */
-const mem = {};
 App.best = (k, v) => {
-  let b = mem[k] || 0;
-  try { b = Math.max(b, +localStorage.getItem('pp-' + k) || 0); } catch (e) {}
-  if (v > b) { b = v; mem[k] = v; try { localStorage.setItem('pp-' + k, v); } catch (e) {} }
-  return b;
+  const b = Object.assign({}, App.save.get('best'));
+  const cur = +b[k] || 0;
+  if (v > cur) { b[k] = v; App.save.set('best', b); return v; }
+  return cur;
 };
 
 /* 화면 위 글자들 */
 App.setScore = s => { const el = $('score'); el.hidden = s == null; if (s != null) el.textContent = s; };
-let ovCb = null;
-App.overlay = (title, text, btn, cb) => {
+let ovCb = null, ovCb2 = null;
+App.overlay = (title, text, btn, cb, btn2, cb2) => {
   $('ovTitle').textContent = title; $('ovText').textContent = text; $('ovBtn').textContent = btn;
-  ovCb = cb; $('ov').hidden = false;
+  $('ovBtn2').hidden = !btn2; if (btn2) $('ovBtn2').textContent = btn2;
+  ovCb = cb; ovCb2 = cb2 || null; $('ov').hidden = false;
   setTimeout(() => { if (!$('ov').hidden) $('ovBtn').focus({ preventScroll: true }); }, 60);
 };
 App.hideOverlay = () => { $('ov').hidden = true; };
-App.overlayOpen = () => !$('ov').hidden;
-$('ovBtn').addEventListener('click', () => {
+App.overlayOpen = () => !$('ov').hidden || !$('saveDlg').hidden;
+[['ovBtn', () => ovCb], ['ovBtn2', () => ovCb2]].forEach(([id, get]) => $(id).addEventListener('click', () => {
   App.sfx('click'); App.hideOverlay();
-  const f = ovCb; ovCb = null; if (f) f();
-});
+  const f = get(); ovCb = ovCb2 = null; if (f) f();
+}));
 let toastTimer;
 App.toast = msg => {
   const el = $('toast'); el.textContent = msg; el.classList.add('on');
