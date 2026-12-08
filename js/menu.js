@@ -1,7 +1,7 @@
 /* 첫 화면: 구름 섬 위의 날개 유니콘과 공주 성 */
 {
 const T = THREE;
-const G = { title: '반짝반짝 공주 놀이터' };
+const G = { title: '반짝반짝 담희 공주 놀이터' };
 const sc = G.scene = App.makeScene('#ffc6e3', '#cfe8ff');
 const cam = G.camera = App.cam(42);
 
