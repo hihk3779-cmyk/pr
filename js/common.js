@@ -57,6 +57,8 @@ App.resize = () => {
     g.camera.aspect = w / h;
     g.camera.updateProjectionMatrix();
     if (g.onResize) g.onResize(w / h);
+  } else if (g && g.onResize) {
+    g.onResize(w / h);
   }
 };
 const stageObserver = new ResizeObserver(App.resize);
@@ -234,8 +236,8 @@ const loop = () => {
   const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime, g = App.cur;
   if (!g) return;
   if (g.update) g.update(dt, t);
-  updateFx(dt);
-  renderer.render(g.scene, g.camera);
+  if (g.scene) { updateFx(dt); renderer.render(g.scene, g.camera); }
+  if (App.after) App.after(dt, t);
 };
 App.start = () => requestAnimationFrame(loop);
 }
