@@ -111,7 +111,7 @@ App.overlay = (title, text, btn, cb, btn2, cb2) => {
   setTimeout(() => { if (!$('ov').hidden) $('ovBtn').focus({ preventScroll: true }); }, 60);
 };
 App.hideOverlay = () => { $('ov').hidden = true; };
-App.overlayOpen = () => !$('ov').hidden || !$('saveDlg').hidden;
+App.overlayOpen = () => !$('ov').hidden || !$('saveDlg').hidden || !$('rankDlg').hidden;
 [['ovBtn', () => ovCb], ['ovBtn2', () => ovCb2]].forEach(([id, get]) => $(id).addEventListener('click', () => {
   App.sfx('click'); App.hideOverlay();
   const f = get(); ovCb = ovCb2 = null; if (f) f();

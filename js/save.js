@@ -2,7 +2,7 @@
    기기마다 저장 코드(예: STAR-7K3P)가 있고, 다른 기기에서 그 코드를 넣으면 같은 기록으로 이어서 해요. */
 {
 const API = 'https://grvroodwlepnyytdwbqi.supabase.co/rest/v1/rpc/';
-const KEY = 'sb_publishable_Ei3sqPMec5XJNJ8dVMZJWQ_rvY3PeqV'; // 공개용 키: 저장/불러오기 함수만 부를 수 있어요
+const KEY = 'sb_publishable_Ei3sqPMec5XJNJ8dVMZJWQ_rvY3PeqV'; // 공개용 키: 저장/불러오기, 점수 올리기/순위 함수만 부를 수 있어요
 const AB = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const LS = 'pp-save', LC = 'pp-code';
 const ls = {
@@ -33,6 +33,8 @@ const rpc = (fn, body, keepalive) => fetch(API + fn, {
   body: JSON.stringify(body),
   keepalive: !!keepalive
 }).then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
+
+S.rpc = rpc;
 
 let timer = null;
 S.get = k => S.data[k];
